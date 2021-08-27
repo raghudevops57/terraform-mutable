@@ -7,3 +7,15 @@ resource "aws_vpc_peering_connection" "to-default-vpc" {
   }
 }
 
+resource "aws_route" "public-peer" {
+  route_table_id              = aws_route_table.public.id
+  destination_cidr_block      = var.VPC_PUBLIC_CIDR
+  vpc_peering_connection_id   = aws_vpc_peering_connection.to-default-vpc.id
+}
+
+resource "aws_route" "private-peer" {
+  route_table_id              = aws_route_table.private.id
+  destination_cidr_block      = var.VPC_PRIVATE_CIDR
+  vpc_peering_connection_id   = aws_vpc_peering_connection.to-default-vpc.id
+}
+
