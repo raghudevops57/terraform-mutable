@@ -10,7 +10,7 @@ resource "aws_db_instance" "mysql" {
   skip_final_snapshot                   = true
   db_subnet_group_name                  = aws_db_subnet_group.mysql.name
   identifier                            = "mysql-${var.ENV}"
-  vpc_security_group_ids                = [aws_db_security_group.mysql.id]
+  vpc_security_group_ids                = [aws_security_group.allow_mysql.id]
 }
 
 resource "aws_db_parameter_group" "mysql" {
@@ -27,10 +27,28 @@ resource "aws_db_subnet_group" "mysql" {
   }
 }
 
-resource "aws_db_security_group" "mysql" {
-  name                                  = "mysql-${var.ENV}-sg"
+resource "aws_security_group" "allow_mysql" {
+  name                          = "allow_mysql_${var.ENV}"
+  description                   = "allow_mysql_${var.ENV}"
+  vpc_id                        = data.terraform_remote_state.vpc.outputs.VPC_ID
 
-  ingress {
-    cidr                                = data.terraform_remote_state.vpc.outputs.VPC_PRIVATE_CIDR
+  ingress                       {
+    description               = "MYSQL"
+    from_port                 = 3306
+    to_port                   = 3306
+    protocol                  = "tcp"
+    cidr_blocks               = [data.terraform_remote_state.vpc.outputs.VPC_PRIVATE_CIDR]
+  }
+
+  egress                        {
+    from_port                 = 0
+    to_port                   = 0
+    protocol                  = "-1"
+    cidr_blocks               = ["0.0.0.0/0"]
+  }
+
+  tags                          = {
+    Name                        = "allow_mysql_${var.ENV}"
+    Environment                 = var.ENV
   }
 }
