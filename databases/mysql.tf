@@ -15,7 +15,7 @@ resource "aws_db_instance" "mysql" {
 
 resource "aws_db_parameter_group" "mysql" {
   name                                  = "pg-for-${var.ENV}-mysql"
-  family                                = "mysql5.6"
+  family                                = "mysql5.7"
 }
 
 resource "aws_db_subnet_group" "mysql" {
