@@ -25,3 +25,11 @@ output "DEFAULT_VPC_ID" {
 output "DEFAULT_VPC_CIDR" {
   value = var.DEFAULT_VPC_CIDR
 }
+
+output "PRIVATE_SUBNETS" {
+  value = aws_subnet.private.*.id
+}
+
+output "PUBLIC_SUBNETS" {
+  value = aws_subnet.public.*.id
+}
