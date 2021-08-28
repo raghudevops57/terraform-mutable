@@ -10,6 +10,7 @@ resource "aws_db_instance" "mysql" {
   skip_final_snapshot                   = true
   db_subnet_group_name                  = aws_db_subnet_group.mysql.name
   identifier                            = "mysql-${var.ENV}"
+  vpc_security_group_ids                = [aws_db_security_group.mysql.id]
 }
 
 resource "aws_db_parameter_group" "mysql" {
