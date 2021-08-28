@@ -12,10 +12,11 @@ pipeline {
         '''
       }
     }
-    stage('SOMETHING Apply') {
+    stage('DB Apply') {
       steps {
         sh '''
-          echo SOMETHING
+          cd databases
+          make ${ACTION}
         '''
       }
     }
