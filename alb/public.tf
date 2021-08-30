@@ -1,4 +1,4 @@
-resource "aws_lb" "test" {
+resource "aws_lb" "public" {
   name                                  = "roboshop-${var.ENV}-public"
   internal                              = var.IS_PUBLIC_INTERNAL
   load_balancer_type                    = "application"
