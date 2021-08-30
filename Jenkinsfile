@@ -16,7 +16,7 @@ pipeline {
       steps {
         sh '''
           cd databases
-          make ${ACTION}
+          #make ${ACTION}
         '''
       }
     }
