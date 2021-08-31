@@ -9,6 +9,7 @@ pipeline {
         sh '''
           cd vpc
           make ${ACTION}
+          exit 1
         '''
       }
     }
@@ -16,7 +17,7 @@ pipeline {
       steps {
         sh '''
           cd databases
-          #make ${ACTION}
+          make ${ACTION}
         '''
       }
     }
