@@ -10,7 +10,7 @@ resource "aws_spot_instance_request" "instances" {
   }
 }
 
-resource "aws_ec2_tag" "mongo-name-tag" {
+resource "aws_ec2_tag" "name-tag" {
   count                         = var.SPOT_INSTANCE_COUNT
   resource_id                   = element(aws_spot_instance_request.instances.*.id,count.index)
   key                           = "Name"
