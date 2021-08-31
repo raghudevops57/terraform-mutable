@@ -4,6 +4,7 @@ resource "aws_spot_instance_request" "instances" {
   instance_type                 = var.INSTANCE_TYPE
   vpc_security_group_ids        = [aws_security_group.allow_component.id]
   wait_for_fulfillment          = true
+  subnet_id                     = element(data.terraform_remote_state.vpc.outputs.PRIVATE_SUBNETS,count.index)
   tags                          = {
     Name                        = "${var.COMPONENT}-${var.ENV}-spot"
   }
