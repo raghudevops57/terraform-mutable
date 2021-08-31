@@ -1,3 +1,3 @@
 variable "ENV"                      {}
-variable "IS_PUBLIC_INTERNAL"           {}
+variable "IS_PUBLIC_INTERNAL"       {}
 
