@@ -4,6 +4,15 @@ pipeline {
     choice(name: 'ACTION', choices: ['dev-destroy', 'prod-destroy'], description: 'Choose Environment')
   }
   stages {
+    stage('Cart Destroy') {
+      steps {
+        sh '''
+          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart
+          cd cart/terraform-mutable
+          make ${ACTION}
+        '''
+      }
+    }
     stage('ALB Destroy') {
       steps {
         sh '''
