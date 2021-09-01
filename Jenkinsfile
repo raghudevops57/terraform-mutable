@@ -35,7 +35,7 @@ pipeline {
             dir('cart') {
               sh '''
                   git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart
-                  #cd cart/terraform-mutable
+                  cd terraform-mutable
                   make ${ACTION}
                 '''
             }
@@ -46,7 +46,7 @@ pipeline {
             dir('catalogue') {
               sh '''
                 git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
-                #cd cart/terraform-mutable
+                cd terraform-mutable
                 make ${ACTION}
               '''
             }
@@ -57,7 +57,7 @@ pipeline {
             dir('user') {
               sh '''
                 git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/user
-                #cd cart/terraform-mutable
+                cd terraform-mutable
                 make ${ACTION}
               '''
             }
@@ -68,7 +68,7 @@ pipeline {
             dir('payment') {
               sh '''
                 git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/payment
-                #cd cart/terraform-mutable
+                cd terraform-mutable
                 make ${ACTION}
             '''
             }
@@ -79,7 +79,7 @@ pipeline {
             dir('shipping') {
               sh '''
                 git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/shipping
-                #cd cart/terraform-mutable
+                cd terraform-mutable
                 make ${ACTION}
               '''
             }
@@ -90,7 +90,7 @@ pipeline {
             dir('frontend') {
               sh '''
                 git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/frontend
-                #cd cart/terraform-mutable
+                cd terraform-mutable
                 make ${ACTION}
               '''
             }
