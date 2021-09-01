@@ -43,47 +43,57 @@ pipeline {
         }
         stage('Catalogue Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('catalogue') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
+                cd cart/terraform-mutable
+                make ${ACTION}
+              '''
+            }
           }
         }
         stage('User Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/user
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('user') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/user
+                cd cart/terraform-mutable
+                make ${ACTION}
+              '''
+            }
           }
         }
         stage('Payment Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/payment
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('payment') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/payment
+                cd cart/terraform-mutable
+                make ${ACTION}
+            '''
+            }
           }
         }
         stage('Shipping Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/shipping
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('shipping') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/shipping
+                cd cart/terraform-mutable
+                make ${ACTION}
+              '''
+            }
           }
         }
         stage('Frontend Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/frontend
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('frontend') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/frontend
+                cd cart/terraform-mutable
+                make ${ACTION}
+              '''
+            }
           }
         }
 
