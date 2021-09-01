@@ -42,17 +42,20 @@ pipeline {
             }
           }
         }
-//        stage('Catalogue Apply') {
-//          steps {
-//            dir('catalogue') {
-//              sh '''
-//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
-//                cd terraform-mutable
-//                make ${ACTION}
-//              '''
-//            }
-//          }
-//        }
+        stage('Catalogue Apply') {
+          steps {
+            dir('catalogue') {
+              sh '''
+
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
+                pwd
+ls -ltr
+                #cd terraform-mutable
+                #make ${ACTION}
+              '''
+            }
+          }
+        }
 //        stage('User Apply') {
 //          steps {
 //            dir('user') {
