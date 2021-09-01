@@ -1,4 +1,4 @@
-resource "null_resource" "mongodb-apply" {
+resource "null_resource" "apply" {
   count                         = local.DEPLOY_COUNT
   provisioner "remote-exec" {
     connection {
