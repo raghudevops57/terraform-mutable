@@ -32,11 +32,13 @@ pipeline {
       parallel {
         stage('Cart Apply') {
           steps {
-            sh '''
-          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart
-          cd cart/terraform-mutable
-          make ${ACTION}
-        '''
+            dir('cart') {
+              sh '''
+                  git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart
+                  cd cart/terraform-mutable
+                  make ${ACTION}
+                '''
+            }
           }
         }
         stage('Catalogue Apply') {
