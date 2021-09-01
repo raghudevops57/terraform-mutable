@@ -34,7 +34,7 @@ pipeline {
           steps {
             dir('cart') {
               sh '''
-                  git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart
+                  git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/cart .
                   #cd terraform-mutable
                   ls -ltr
                   #make ${ACTION}
@@ -47,7 +47,7 @@ pipeline {
             dir('catalogue') {
               sh '''
 
-                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue .
                 pwd
 ls -ltr
                 #cd terraform-mutable
