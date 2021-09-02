@@ -44,7 +44,7 @@ resource "aws_lb_listener_rule" "rule" {
 
 resource "aws_lb_listener" "frontend" {
   count                                 = var.BACKEND ? 0 : 1
-  load_balancer_arn                     = data.terraform_remote_state.alb.outputs.PUBLIC_LB_LISTENER_ARN
+  load_balancer_arn                     = data.terraform_remote_state.alb.outputs.PUBLIC_LB_ARN
   port                                  = "80"
   protocol                              = "HTTP"
 
