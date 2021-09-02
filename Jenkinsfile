@@ -86,17 +86,17 @@ pipeline {
             }
           }
         }
-        stage('Frontend Apply') {
-          steps {
-            dir('frontend') {
-              sh '''
-                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/frontend .
-                cd terraform-mutable
-                make ${ACTION}
-              '''
-            }
-          }
-        }
+//        stage('Frontend Apply') {
+//          steps {
+//            dir('frontend') {
+//              sh '''
+//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/frontend .
+//                cd terraform-mutable
+//                make ${ACTION}
+//              '''
+//            }
+//          }
+//        }
 
       }
     }
