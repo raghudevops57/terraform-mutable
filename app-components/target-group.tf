@@ -27,7 +27,7 @@ locals {
 
 resource "aws_lb_listener_rule" "rule" {
   listener_arn        = data.terraform_remote_state.alb.outputs.PRIVATE_LB_LISTENER_ARN
-  priority            = 99
+  priority            = var.LB_RULE_PRIORITY
 
   action {
     type             = "forward"
