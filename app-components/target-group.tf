@@ -17,7 +17,7 @@ resource "aws_lb_target_group_attachment" "targets" {
   count               = local.TARGETS_COUNT
   target_group_arn    = aws_lb_target_group.target-group.arn
   target_id           = element(local.TARGETS, count.index )
-  port                = 8080
+  port                = var.APP_PORT
 }
 
 locals {
@@ -26,6 +26,7 @@ locals {
 }
 
 resource "aws_lb_listener_rule" "rule" {
+  count               = var.BACKEND ? 1 : 0
   listener_arn        = data.terraform_remote_state.alb.outputs.PRIVATE_LB_LISTENER_ARN
   priority            = var.LB_RULE_PRIORITY
 
