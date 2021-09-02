@@ -41,51 +41,51 @@ pipeline {
             }
           }
         }
-//        stage('Catalogue Apply') {
-//          steps {
-//            dir('catalogue') {
-//              sh '''
-//
-//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue .
-//                cd terraform-mutable
-//                make ${ACTION}
-//              '''
-//            }
-//          }
-//        }
-//        stage('User Apply') {
-//          steps {
-//            dir('user') {
-//              sh '''
-//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/user .
-//                cd terraform-mutable
-//                make ${ACTION}
-//              '''
-//            }
-//          }
-//        }
-//        stage('Payment Apply') {
-//          steps {
-//            dir('payment') {
-//              sh '''
-//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/payment .
-//                cd terraform-mutable
-//                make ${ACTION}
-//            '''
-//            }
-//          }
-//        }
-//        stage('Shipping Apply') {
-//          steps {
-//            dir('shipping') {
-//              sh '''
-//                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/shipping .
-//                cd terraform-mutable
-//                make ${ACTION}
-//              '''
-//            }
-//          }
-//        }
+        stage('Catalogue Apply') {
+          steps {
+            dir('catalogue') {
+              sh '''
+
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/catalogue .
+                cd terraform-mutable
+                make ${ACTION}
+              '''
+            }
+          }
+        }
+        stage('User Apply') {
+          steps {
+            dir('user') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/user .
+                cd terraform-mutable
+                make ${ACTION}
+              '''
+            }
+          }
+        }
+        stage('Payment Apply') {
+          steps {
+            dir('payment') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/payment .
+                cd terraform-mutable
+                make ${ACTION}
+            '''
+            }
+          }
+        }
+        stage('Shipping Apply') {
+          steps {
+            dir('shipping') {
+              sh '''
+                git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/shipping .
+                cd terraform-mutable
+                make ${ACTION}
+              '''
+            }
+          }
+        }
 //        stage('Frontend Apply') {
 //          steps {
 //            dir('frontend') {
