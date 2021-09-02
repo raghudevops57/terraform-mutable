@@ -7,6 +7,15 @@ data "terraform_remote_state" "vpc" {
   }
 }
 
+data "terraform_remote_state" "alb" {
+  backend             = "s3"
+  config              = {
+    bucket            = "terraform-b57"
+    key               = "mutable/alb/${var.ENV}/terraform.tfstate"
+    region            = "us-east-1"
+  }
+}
+
 data "aws_ami" "ami" {
   most_recent      = true
   name_regex       = "^base-image"
