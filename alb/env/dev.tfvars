@@ -1,2 +1,2 @@
 ENV                     = "dev"
-IS_PUBLIC_INTERNAL      = true
+IS_PUBLIC_INTERNAL      = false
