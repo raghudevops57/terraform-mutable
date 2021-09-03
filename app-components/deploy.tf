@@ -1,6 +1,8 @@
 resource "null_resource" "apply" {
   triggers = {
-    abc = timestamp()
+    APP_VERSION = var.APP_VERSION
+    // To trigger this all the time then use the following way
+    //APP_VERSION = timestamp()
   }
   count                         = local.DEPLOY_COUNT
   provisioner "remote-exec" {
