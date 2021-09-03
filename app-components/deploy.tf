@@ -1,4 +1,7 @@
 resource "null_resource" "apply" {
+  triggers = {
+    abc = timestamp()
+  }
   count                         = local.DEPLOY_COUNT
   provisioner "remote-exec" {
     connection {
