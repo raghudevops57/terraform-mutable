@@ -6,6 +6,4 @@ variable "COMPONENT"                {}
 variable "APP_PORT"                 {}
 variable "LB_RULE_PRIORITY"         {}
 variable "BACKEND"                  {}
-variable "APP_VERSION" {
-  default = "0.0.0"
-}
+variable "APP_VERSION"              {}
