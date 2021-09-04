@@ -33,7 +33,7 @@ resource "aws_security_group" "allow_component" {
 }
 
 resource "aws_security_group_rule" "only-for-frontend" {
-  count                         = var.COMPONENT == "frontend" ? 0 : 1
+  count                         = var.COMPONENT == "frontend" ? 1 : 0
   type                          = "ingress"
   from_port                     = var.APP_PORT
   to_port                       = var.APP_PORT
