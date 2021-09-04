@@ -1,7 +1,8 @@
 resource "null_resource" "apply" {
   triggers = {
     APP_VERSION = var.APP_VERSION
-    DEPLOY_HOSTS = join(local.DEPLOY_HOSTS)
+    OD_NODES = join(aws_instance.od-instance.*.private_ip)
+    SPOT_NODES = join(aws_spot_instance_request.instances.*.private_ip)
     // To trigger this all the time then use the following way
     //APP_VERSION = timestamp()
   }
