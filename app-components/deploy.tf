@@ -1,8 +1,7 @@
 resource "null_resource" "apply" {
   triggers = {
     APP_VERSION = var.APP_VERSION
-    OD_NODES = join(aws_instance.od-instance.*.private_ip)
-    SPOT_NODES = join(aws_spot_instance_request.instances.*.private_ip)
+
     // To trigger this all the time then use the following way
     //APP_VERSION = timestamp()
   }
@@ -24,4 +23,9 @@ resource "null_resource" "apply" {
 locals {
   DEPLOY_COUNT    = var.OD_INSTANCE_COUNT + var.SPOT_INSTANCE_COUNT
   DEPLOY_HOSTS    = concat(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip)
+  STRING = join(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip)
+}
+
+output "STRING" {
+  value = local.STRING
 }
