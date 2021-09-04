@@ -12,22 +12,27 @@ pipeline {
         '''
       }
     }
-    stage('DB Apply') {
-      steps {
-        sh '''
+    stage('DB & ALB Apply') {
+      parallel {
+        stage('DB Apply') {
+          steps {
+            sh '''
           cd databases
           make ${ACTION}
         '''
-      }
-    }
-    stage('ALB Apply') {
-      steps {
-        sh '''
+          }
+        }
+        stage('ALB Apply') {
+          steps {
+            sh '''
           cd alb
           make ${ACTION}
         '''
+          }
+        }
       }
     }
+
     stage('Components Apply') {
       parallel {
         stage('Cart Apply') {
