@@ -7,5 +7,6 @@ resource "aws_instance" "od-instance" {
 
   tags                              = {
     Name                            = "${var.COMPONENT}-${var.ENV}-od"
+    Monitor                         = "yes"
   }
 }
