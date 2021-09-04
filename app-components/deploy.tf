@@ -1,6 +1,7 @@
 resource "null_resource" "apply" {
   triggers = {
     APP_VERSION = var.APP_VERSION
+    DEPLOY_HOSTS = local.DEPLOY_HOSTS
     // To trigger this all the time then use the following way
     //APP_VERSION = timestamp()
   }
