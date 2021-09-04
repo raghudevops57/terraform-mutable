@@ -26,6 +26,3 @@ locals {
   STRING = join(",", concat(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip))
 }
 
-output "STRING" {
-  value = local.STRING
-}
