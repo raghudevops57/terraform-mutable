@@ -23,7 +23,7 @@ resource "null_resource" "apply" {
 locals {
   DEPLOY_COUNT    = var.OD_INSTANCE_COUNT + var.SPOT_INSTANCE_COUNT
   DEPLOY_HOSTS    = concat(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip)
-  STRING = concat(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip)
+  STRING = join(",", concat(aws_instance.od-instance.*.private_ip, aws_spot_instance_request.instances.*.private_ip))
 }
 
 output "STRING" {
