@@ -19,6 +19,7 @@ resource "aws_route_table" "public" {
 
 resource "aws_route_table" "private" {
   vpc_id                  = aws_vpc.main.id
+  depends_on              = [aws_subnet.public]
 
   route {
     nat_gateway_id        = aws_nat_gateway.ngw.id
