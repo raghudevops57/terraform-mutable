@@ -9,6 +9,7 @@ pipeline {
         sh '''
           cd vpc
           make ${ACTION}
+          exit 1
         '''
       }
     }
