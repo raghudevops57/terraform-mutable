@@ -27,7 +27,6 @@ pipeline {
             sh '''
           cd alb
           make ${ACTION}
-          exit 1
         '''
           }
         }
