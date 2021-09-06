@@ -9,7 +9,6 @@ pipeline {
         sh '''
           cd vpc
           make ${ACTION}
-          exit 1
         '''
       }
     }
@@ -28,6 +27,7 @@ pipeline {
             sh '''
           cd alb
           make ${ACTION}
+          exit 1
         '''
           }
         }
